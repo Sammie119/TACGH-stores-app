@@ -210,9 +210,9 @@
             <div class="company-name">{{ setting('app_name', 'Stores Manager') }}</div>
             @if(isset($branch))
                 <div class="branch-line" style="font-size:11px;color:#6b7280;margin-top:2px">
-                    {{ $branch->name }}
-                    @if($branch->address) · {{ $branch->address }} @endif
-                    @if($branch->phone) · {{ $branch->phone }} @endif
+                    {{ $branch->name }} <br>
+                    @if($branch->address) {{ $branch->address }} @endif <br>
+                    @if($branch->phone) {{ $branch->phone }} @endif
                 </div>
             @endif
         </div>

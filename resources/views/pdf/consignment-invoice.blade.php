@@ -126,10 +126,10 @@
             Dispatched by: {{ $consignment->user?->name }}<br>
             Date: {{ $consignment->created_at->format('d M Y') }}
         </div>
-        <div class="inv-small" style="flex:1;border-top:1px solid #9ca3af;padding-top:8px;color:#6b7280">
-            Received by: ____________________<br>
-            Date: ____________________
-        </div>
+{{--        <div class="inv-small" style="flex:1;border-top:1px solid #9ca3af;padding-top:8px;color:#6b7280">--}}
+{{--            Received by: ____________________<br>--}}
+{{--            Date: ____________________--}}
+{{--        </div>--}}
     </div>
 
 @endsection
