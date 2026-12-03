@@ -67,7 +67,6 @@
         <tr>
             <th style="text-align:left">#</th>
             <th style="text-align:left">Product</th>
-            <th style="text-align:left">SKU</th>
             <th style="text-align:right">Qty</th>
             <th style="text-align:right">Unit price</th>
             <th style="text-align:right">Subtotal</th>
@@ -78,7 +77,6 @@
             <tr>
                 <td>{{ $i + 1 }}</td>
                 <td class="font-bold">{{ $item->product?->name }}</td>
-                <td class="monospace text-sm">{{ $item->product?->sku }}</td>
                 <td class="text-right">{{ number_format($item->quantity, 0) }}</td>
                 <td class="text-right">GHS {{ number_format($item->unit_price, 2) }}</td>
                 <td class="text-right font-bold">GHS {{ number_format($item->subtotal, 2) }}</td>
@@ -87,19 +85,19 @@
         </tbody>
         <tfoot>
         <tr>
-            <td colspan="5" class="text-right">Total value</td>
+            <td colspan="4" class="text-right">Total value</td>
             <td class="text-right text-blue">
                 GHS {{ number_format($consignment->total_value, 2) }}
             </td>
         </tr>
         <tr>
-            <td colspan="5" class="text-right">Amount paid</td>
+            <td colspan="4" class="text-right">Amount paid</td>
             <td class="text-right text-green">
                 GHS {{ number_format($consignment->amount_paid, 2) }}
             </td>
         </tr>
         <tr>
-            <td colspan="5" class="text-right">Balance due</td>
+            <td colspan="4" class="text-right">Balance due</td>
             <td class="text-right {{ $consignment->balance_due > 0 ? 'text-red' : 'text-green' }}">
                 GHS {{ number_format($consignment->balance_due, 2) }}
             </td>
