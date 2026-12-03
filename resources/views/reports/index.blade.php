@@ -217,6 +217,50 @@
                 </div>
             </a>
 
+            {{-- Trading Account --}}
+            <a href="{{ route('reports.trading-account') }}"
+               style="display:block;text-decoration:none"
+               class="bg-white border border-gray-200 rounded-xl p-6 hover:border-blue-300
+                      hover:shadow-sm transition-all">
+                <div style="display:flex;align-items:flex-start;gap:14px">
+                    <div style="width:44px;height:44px;border-radius:10px;background:#ecfeff;
+                        display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                        <svg class="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                  d="M9 7h6m-6 4h6m-6 4h4M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-800 mb-1">Trading Account</p>
+                        <p class="text-sm text-gray-500">
+                            Sales, opening/closing inventory, cost of goods sold, gross profit
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+            {{-- Trial Balance --}}
+            <a href="{{ route('reports.trial-balance') }}"
+               style="display:block;text-decoration:none"
+               class="bg-white border border-gray-200 rounded-xl p-6 hover:border-blue-300
+                      hover:shadow-sm transition-all">
+                <div style="display:flex;align-items:flex-start;gap:14px">
+                    <div style="width:44px;height:44px;border-radius:10px;background:#f5f3ff;
+                        display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                        <svg class="w-6 h-6 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                  d="M9 17V7m6 10V7M4 21h16M4 3h16"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-800 mb-1">Trial Balance</p>
+                        <p class="text-sm text-gray-500">
+                            Derived Dr/Cr summary — cash, receivables, payables, inventory
+                        </p>
+                    </div>
+                </div>
+            </a>
+
         @endcan
 
     </div>

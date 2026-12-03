@@ -136,6 +136,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('reports/export/consignments', [ReportController::class, 'exportConsignments'])->name('reports.export.consignments');
     Route::get('reports/purchases',           [ReportController::class, 'purchases'])->name('reports.purchases');
     Route::get('reports/export/purchases',    [ReportController::class, 'exportPurchases'])->name('reports.export.purchases');
+    Route::get('reports/trading-account',        [ReportController::class, 'tradingAccount'])->name('reports.trading-account');
+    Route::get('reports/export/trading-account', [ReportController::class, 'exportTradingAccount'])->name('reports.export.trading-account');
+    Route::get('reports/trial-balance',          [ReportController::class, 'trialBalance'])->name('reports.trial-balance');
+    Route::get('reports/export/trial-balance',   [ReportController::class, 'exportTrialBalance'])->name('reports.export.trial-balance');
 
     // Notifications
     Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
@@ -193,6 +197,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('consignment-report',             [PdfController::class, 'consignmentReport'])->name('consignment-report');
         Route::get('consignment-invoice/{consignment}', [PdfController::class, 'consignmentInvoice'])->name('consignment-invoice');
         Route::get('purchases-report',               [PdfController::class, 'purchasesReport'])->name('purchases-report');
+        Route::get('trading-account-report',         [PdfController::class, 'tradingAccountReport'])->name('trading-account-report');
+        Route::get('trial-balance-report',           [PdfController::class, 'trialBalanceReport'])->name('trial-balance-report');
     });
 
     // In routes/web.php — inside auth middleware group

@@ -6,13 +6,34 @@
 
 @php $branch = $consignment->branch; @endphp
 
+@section('styles')
+    <style>
+        /* Invoice-only sizes, in pt: the PDF renders at dpi 150, where px
+           come out ~half size on paper (1px = 0.48pt). */
+        body           { font-size: 11pt; }
+        .company-name  { font-size: 18pt; }
+        .doc-title     { font-size: 16pt; }
+        .doc-meta      { font-size: 9.5pt; }
+        .info-label    { font-size: 8.5pt; }
+        .info-value    { font-size: 11.5pt; }
+        thead th       { font-size: 10pt; }
+        tbody td       { font-size: 11pt; }
+        tfoot td       { font-size: 11.5pt; }
+        .text-sm       { font-size: 10pt; }
+        .page-footer   { font-size: 8pt; }
+        .branch-line   { font-size: 10pt !important; }
+        .inv-no        { font-size: 13pt !important; }
+        .inv-small     { font-size: 10pt !important; }
+    </style>
+@endsection
+
 @section('content')
 
     {{-- Consignment info --}}
     <div class="info-grid">
         <div class="info-box">
             <div class="info-label">Invoice No.</div>
-            <div class="info-value font-bold monospace" style="font-size:14px">
+            <div class="info-value font-bold monospace inv-no">
                 {{ $consignment->reference_no }}
             </div>
             <div class="text-gray text-sm" style="margin-top:4px">
@@ -89,11 +110,11 @@
     {{-- Notes --}}
     @if($consignment->notes)
         <div style="margin-bottom:20px">
-            <div style="font-size:10px;font-weight:bold;color:#374151;margin-bottom:4px">
+            <div class="inv-small" style="font-weight:bold;color:#374151;margin-bottom:4px">
                 Notes
             </div>
-            <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;
-                padding:10px 12px;font-size:10px;color:#6b7280">
+            <div class="inv-small" style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;
+                padding:10px 12px;color:#6b7280">
                 {{ $consignment->notes }}
             </div>
         </div>
@@ -101,11 +122,11 @@
 
     {{-- Signature lines --}}
     <div style="display:flex;gap:40px;margin-top:30px">
-        <div style="flex:1;border-top:1px solid #9ca3af;padding-top:8px;font-size:10px;color:#6b7280">
+        <div class="inv-small" style="flex:1;border-top:1px solid #9ca3af;padding-top:8px;color:#6b7280">
             Dispatched by: {{ $consignment->user?->name }}<br>
             Date: {{ $consignment->created_at->format('d M Y') }}
         </div>
-        <div style="flex:1;border-top:1px solid #9ca3af;padding-top:8px;font-size:10px;color:#6b7280">
+        <div class="inv-small" style="flex:1;border-top:1px solid #9ca3af;padding-top:8px;color:#6b7280">
             Received by: ____________________<br>
             Date: ____________________
         </div>

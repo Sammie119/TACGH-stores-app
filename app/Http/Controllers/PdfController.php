@@ -7,12 +7,14 @@ use App\Models\Branch;
 use App\Models\Consignment;
 use App\Models\ConsignmentPayment;
 use App\Models\BranchStock;
+use App\Models\FinancialYear;
 use App\Models\ProductCategory;
 use App\Models\ProductReturn;
 use App\Models\PurchaseOrder;
 use App\Models\Sale;
 use App\Models\StockTake;
 use App\Models\StockTransfer;
+use App\Traits\ComputesTradingAccount;
 use App\Traits\HasBranchAccess;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -23,7 +25,7 @@ use App\Models\StockMovement;
 
 class PdfController extends Controller
 {
-    use HasBranchAccess;
+    use HasBranchAccess, ComputesTradingAccount;
     // Add this private helper method to PdfController
     private function getLogoBase64(?string $logoPath): ?string
     {
@@ -701,6 +703,58 @@ class PdfController extends Controller
 
         return $pdf->stream(
             'stock-balance-' . now()->format('Y-m-d') . '.pdf',
+            ['Attachment' => false]
+        );
+    }
+
+    // ── Trading Account PDF ───────────────────────────────────────
+    public function tradingAccountReport(Request $request)
+    {
+        $user         = auth()->user();
+        $isSuperAdmin = $this->canViewAllBranches();
+        $branchId     = $isSuperAdmin ? $request->branch_id : $user->branch_id;
+
+        $dateFrom = $request->date_from
+            ?? FinancialYear::getActive()?->start_date?->format('Y-m-d')
+            ?? now()->startOfMonth()->format('Y-m-d');
+        $dateTo   = $request->date_to ?? now()->format('Y-m-d');
+
+        $figures = $this->computeTradingAccountFigures($branchId, $dateFrom, $dateTo);
+
+        $pdf = Pdf::loadView('pdf.trading-account', array_merge($figures, compact(
+            'dateFrom', 'dateTo', 'branchId'
+        )))
+            ->setPaper('a4', 'portrait')
+            ->setOptions([
+                'isHtml5ParserEnabled' => true,
+                'defaultFont'          => 'sans-serif',
+            ]);
+
+        return $pdf->stream(
+            'trading-account-' . $dateFrom . '-to-' . $dateTo . '.pdf',
+            ['Attachment' => false]
+        );
+    }
+
+    // ── Trial Balance PDF ──────────────────────────────────────────
+    public function trialBalanceReport(Request $request)
+    {
+        $user         = auth()->user();
+        $isSuperAdmin = $this->canViewAllBranches();
+        $branchId     = $isSuperAdmin ? $request->branch_id : $user->branch_id;
+        $asOf         = $request->as_of ?? now()->format('Y-m-d');
+
+        $lines = $this->trialBalanceLines($branchId, $asOf);
+
+        $pdf = Pdf::loadView('pdf.trial-balance', compact('lines', 'asOf', 'branchId'))
+            ->setPaper('a4', 'portrait')
+            ->setOptions([
+                'isHtml5ParserEnabled' => true,
+                'defaultFont'          => 'sans-serif',
+            ]);
+
+        return $pdf->stream(
+            'trial-balance-' . $asOf . '.pdf',
             ['Attachment' => false]
         );
     }

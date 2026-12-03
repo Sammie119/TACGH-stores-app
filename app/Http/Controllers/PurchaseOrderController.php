@@ -331,7 +331,8 @@ class PurchaseOrderController extends Controller
                         balanceAfter : $stock->quantity,
                         referenceType: 'purchase_order',
                         referenceId  : $purchaseOrder->id,
-                        notes        : 'Received from PO: ' . $purchaseOrder->po_number
+                        notes        : 'Received from PO: ' . $purchaseOrder->po_number,
+                        unitCost     : $item->unit_cost
                     );
                 }
 

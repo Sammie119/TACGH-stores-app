@@ -13,12 +13,16 @@ use App\Models\SaleItem;
 use App\Models\StockMovement;
 use App\Models\StockTransfer;
 use App\Models\BankDeposit;
+use App\Models\FinancialYear;
 use App\Traits\HasBranchAccess;
+use App\Traits\ComputesTradingAccount;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Exports\SalesExport;
 use App\Exports\InventoryExport;
 use App\Exports\ConsignmentExport;
+use App\Exports\TradingAccountExport;
+use App\Exports\TrialBalanceExport;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Models\PurchaseOrderItem;
 use App\Models\PurchaseOrder;
@@ -28,7 +32,7 @@ use App\Exports\PurchaseExport;
 
 class ReportController extends Controller
 {
-    use HasBranchAccess;
+    use HasBranchAccess, ComputesTradingAccount;
 
     public function index()
     {
@@ -827,6 +831,79 @@ class ReportController extends Controller
         return Excel::download(
             new PurchaseExport($request->only(['branch_id', 'supplier_id', 'status', 'date_from', 'date_to'])),
             'purchase-report-' . now()->format('Y-m-d') . '.xlsx'
+        );
+    }
+
+    // ── Trading Account report ────────────────────────────────────
+    public function tradingAccount(Request $request)
+    {
+        $user         = auth()->user();
+        $isSuperAdmin = $this->canViewAllBranches();
+        $branchId     = $isSuperAdmin ? $request->branch_id : $user->branch_id;
+
+        $dateFrom = $request->date_from
+            ?? FinancialYear::getActive()?->start_date?->format('Y-m-d')
+            ?? now()->startOfMonth()->format('Y-m-d');
+        $dateTo   = $request->date_to ?? now()->format('Y-m-d');
+
+        $figures  = $this->computeTradingAccountFigures($branchId, $dateFrom, $dateTo);
+        $branches = Branch::where('is_active', true)->get();
+
+        return view('reports.trading-account', array_merge($figures, compact(
+            'branches', 'isSuperAdmin', 'branchId', 'dateFrom', 'dateTo'
+        )));
+    }
+
+    public function exportTradingAccount(Request $request)
+    {
+        $this->authorize('export reports');
+
+        $isSuperAdmin = $this->canViewAllBranches();
+        $branchId     = $isSuperAdmin ? $request->branch_id : auth()->user()->branch_id;
+
+        $dateFrom = $request->date_from
+            ?? FinancialYear::getActive()?->start_date?->format('Y-m-d')
+            ?? now()->startOfMonth()->format('Y-m-d');
+        $dateTo   = $request->date_to ?? now()->format('Y-m-d');
+
+        $figures = $this->computeTradingAccountFigures($branchId, $dateFrom, $dateTo);
+
+        return Excel::download(
+            new TradingAccountExport($figures, $dateFrom, $dateTo),
+            'trading-account-' . $dateFrom . '-to-' . $dateTo . '.xlsx'
+        );
+    }
+
+    // ── Trial Balance report (derived from operational data — this system
+    // has no chart of accounts or journal) ──────────────────────────
+    public function trialBalance(Request $request)
+    {
+        $user         = auth()->user();
+        $isSuperAdmin = $this->canViewAllBranches();
+        $branchId     = $isSuperAdmin ? $request->branch_id : $user->branch_id;
+        $asOf         = $request->as_of ?? now()->format('Y-m-d');
+
+        $lines    = $this->trialBalanceLines($branchId, $asOf);
+        $branches = Branch::where('is_active', true)->get();
+
+        return view('reports.trial-balance', compact(
+            'lines', 'branches', 'isSuperAdmin', 'branchId', 'asOf'
+        ));
+    }
+
+    public function exportTrialBalance(Request $request)
+    {
+        $this->authorize('export reports');
+
+        $isSuperAdmin = $this->canViewAllBranches();
+        $branchId     = $isSuperAdmin ? $request->branch_id : auth()->user()->branch_id;
+        $asOf         = $request->as_of ?? now()->format('Y-m-d');
+
+        $lines = $this->trialBalanceLines($branchId, $asOf);
+
+        return Excel::download(
+            new TrialBalanceExport($lines, $asOf),
+            'trial-balance-' . $asOf . '.xlsx'
         );
     }
 }
