@@ -380,8 +380,9 @@
                 @forelse($lowStockItems as $item)
                     @php
                         $isOut = $item->quantity <= 0;
-                        $pct   = $item->product->reorder_level > 0
-                            ? min(100, ($item->quantity / $item->product->reorder_level) * 100)
+                        $reorder = $item->product?->reorder_level ?? 0;
+                        $pct   = $reorder > 0
+                            ? min(100, ($item->quantity / $reorder) * 100)
                             : 0;
                     @endphp
                     <div style="padding:12px 20px">

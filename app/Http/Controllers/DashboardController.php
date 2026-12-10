@@ -153,6 +153,7 @@ class DashboardController extends Controller
         // ── Stock value ────────────────────────────────────────
         $stockValue = BranchStock::join('products',
             'branch_stock.product_id', '=', 'products.id')
+            ->whereNull('products.deleted_at')
             ->when(!$isSuperAdmin, fn($q) =>
             $q->where('branch_stock.branch_id', $branchId))
             ->selectRaw('SUM(branch_stock.quantity * products.cost_price) as cost_value,
@@ -164,6 +165,7 @@ class DashboardController extends Controller
             ->join('products', 'branch_stock.product_id', '=', 'products.id')
             ->whereColumn('branch_stock.quantity', '<=', 'products.reorder_level')
             ->where('products.is_active', true)
+            ->whereNull('products.deleted_at')
             ->when(!$isSuperAdmin, fn($q) =>
             $q->where('branch_stock.branch_id', $branchId))
             ->select('branch_stock.*')
