@@ -169,6 +169,12 @@ Route::middleware(['auth'])->group(function () {
     // Supplier payments
     Route::resource('supplier-payments', SupplierPaymentController::class)->only(['index','create','store','show']);
 
+    // Online shop (WooCommerce) integration
+    Route::get('online-shop',                         [\App\Http\Controllers\OnlineShopController::class, 'index'])->name('online-shop.index');
+    Route::post('online-shop/sync',                   [\App\Http\Controllers\OnlineShopController::class, 'sync'])->name('online-shop.sync');
+    Route::post('online-shop/pull',                   [\App\Http\Controllers\OnlineShopController::class, 'pull'])->name('online-shop.pull');
+    Route::post('online-shop/orders/{onlineOrder}/retry', [\App\Http\Controllers\OnlineShopController::class, 'retry'])->name('online-shop.retry');
+
     // Settings
     Route::get('settings',              [SettingsController::class, 'index'])->name('settings.index');
     Route::put('settings/{group}',      [SettingsController::class, 'update'])->name('settings.update');

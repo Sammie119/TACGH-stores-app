@@ -207,7 +207,7 @@ class InventoryController extends Controller
 
         $movements  = $query->latest()->paginate(25)->withQueryString();
         $branches   = Branch::where('is_active', true)->get();
-        $types      = ['sale', 'transfer_in', 'transfer_out', 'adjustment', 'return', 'opening'];
+        $types      = ['sale', 'online_sale', 'transfer_in', 'transfer_out', 'adjustment', 'return', 'opening'];
 
         return view('inventory.movements', compact('movements', 'branches', 'types'));
     }

@@ -262,6 +262,7 @@
         @php
             $systemOpen = request()->routeIs('users.*')
                             || request()->routeIs('settings.*')
+                            || request()->routeIs('online-shop.*')
                             || request()->routeIs('branches.*')
                             || request()->routeIs('financial-years.*')
                             || request()->routeIs('reports.*')
@@ -325,6 +326,11 @@
                     <a href="{{ route('roles.index') }}"
                        class="snav-sub {{ request()->routeIs('roles.index') ? 'active' : '' }}">
                         Roles & permissions
+                    </a>
+
+                    <a href="{{ route('online-shop.index') }}"
+                       class="snav-sub {{ request()->routeIs('online-shop.*') ? 'active' : '' }}">
+                        Online shop
                     </a>
                 @endrole
 

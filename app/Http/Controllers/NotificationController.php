@@ -62,10 +62,17 @@ class NotificationController extends Controller
             ->get();
 
         // Total count for badge
+        // Online orders that could not be recorded as sales (super admins fix these)
+        $onlineOrderErrors = $user->hasRole('super_admin')
+            ? \App\Models\OnlineOrder::withErrors()->whereNull('sale_id')->latest('updated_at')->take(5)
+                ->get(['id', 'woo_order_number', 'error'])
+            : collect();
+
         $totalCount = $lowStock->count()
             + $pendingTransfers->count()
             + $pendingReturns->count()
-            + $pendingDeposits->count();
+            + $pendingDeposits->count()
+            + $onlineOrderErrors->count();
 
         return response()->json([
             'total'            => $totalCount,
@@ -73,6 +80,7 @@ class NotificationController extends Controller
             'pending_transfers'=> $pendingTransfers,
             'pending_returns'  => $pendingReturns,
             'pending_deposits' => $pendingDeposits,
+            'online_order_errors' => $onlineOrderErrors,
         ]);
     }
 }

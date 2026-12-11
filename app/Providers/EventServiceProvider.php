@@ -25,7 +25,11 @@ class EventServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Online shop: any change to products, categories or Online Shop stock
+        // requests one sync to WooCommerce after the response is sent.
+        \App\Models\BranchStock::observe(\App\Observers\OnlineShopObserver::class);
+        \App\Models\Product::observe(\App\Observers\OnlineShopObserver::class);
+        \App\Models\ProductCategory::observe(\App\Observers\OnlineShopObserver::class);
     }
 
     /**

@@ -134,6 +134,7 @@
                         @php
                             $typeColors = [
                                 'sale'          => ['bg:#fef3c7', 'color:#92400e'],
+                                'online_sale'   => ['bg:#ffedd5', 'color:#9a3412'],
                                 'transfer_in'   => ['bg:#dcfce7', 'color:#166534'],
                                 'transfer_out'  => ['bg:#fee2e2', 'color:#991b1b'],
                                 'adjustment'    => ['bg:#eff6ff', 'color:#1d4ed8'],

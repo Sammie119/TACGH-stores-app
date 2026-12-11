@@ -27,6 +27,7 @@ class SettingsController extends Controller
             'sales'         => 'Sales & invoicing',
             'notifications' => 'Notifications',
             'security'      => 'Security',
+            'online_shop'   => 'Online shop',
         ];
 
         return view('settings.index', compact('settings', 'groups'));

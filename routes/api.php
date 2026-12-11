@@ -17,3 +17,8 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+// Online shop: WooCommerce order webhooks (signature checked by woo.webhook)
+Route::post('/online-shop/webhook', \App\Http\Controllers\WooWebhookController::class)
+    ->middleware('woo.webhook')
+    ->name('online-shop.webhook');

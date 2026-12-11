@@ -31,4 +31,13 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // Online shop (WooCommerce) integration. See app/Services/WooCommerce.
+    'woocommerce' => [
+        'url'             => env('WOO_URL'),
+        'consumer_key'    => env('WOO_CONSUMER_KEY'),
+        'consumer_secret' => env('WOO_CONSUMER_SECRET'),
+        'webhook_secret'  => env('WOO_WEBHOOK_SECRET'),
+        'timeout'         => (int) env('WOO_TIMEOUT', 20),
+    ],
+
 ];

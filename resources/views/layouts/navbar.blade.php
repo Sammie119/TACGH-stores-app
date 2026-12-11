@@ -276,6 +276,40 @@
                         </div>
                     </template>
 
+                    {{-- Online orders that could not be recorded --}}
+                    <template x-if="notifications.online_order_errors && notifications.online_order_errors.length > 0">
+                        <div>
+                            <div style="padding:8px 18px 4px;background:#f9fafb;
+                                border-bottom:1px solid #f3f4f6">
+                                <p style="font-size:10px;font-weight:600;color:#9ca3af;
+                                   text-transform:uppercase;letter-spacing:.06em;margin:0">
+                                    Online orders not recorded
+                                </p>
+                            </div>
+                            <template x-for="order in notifications.online_order_errors" :key="order.id">
+                                <a href="{{ route('online-shop.index', ['problems' => 1]) }}"
+                                   style="display:flex;align-items:flex-start;gap:12px;
+                                  padding:12px 18px;border-bottom:1px solid #f9fafb;
+                                  text-decoration:none;transition:background .1s"
+                                   onmouseover="this.style.background='#fef2f2'"
+                                   onmouseout="this.style.background='transparent'">
+                                    <div style="flex:1;min-width:0">
+                                        <p style="font-size:13px;font-weight:500;color:#111827;margin:0"
+                                           x-text="`Order #${order.woo_order_number}`"></p>
+                                        <p style="font-size:11px;color:#9ca3af;margin:2px 0 0;
+                                           overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+                                           x-text="order.error"></p>
+                                    </div>
+                                    <span style="font-size:10px;font-weight:600;padding:2px 7px;
+                                         border-radius:20px;background:#fee2e2;
+                                         color:#991b1b;white-space:nowrap;flex-shrink:0">
+                                Online
+                            </span>
+                                </a>
+                            </template>
+                        </div>
+                    </template>
+
                     {{-- Pending deposits --}}
                     <template x-if="notifications.pending_deposits && notifications.pending_deposits.length > 0">
                         <div>

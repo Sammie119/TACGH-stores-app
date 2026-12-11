@@ -87,7 +87,7 @@ class ReportController extends Controller
         // Sales by payment method — split sales are attributed to each of their
         // underlying real methods using the actual leg amounts, not lumped under
         // a "split" bucket.
-        $methods = $request->payment_method ? [$request->payment_method] : ['cash', 'momo', 'bank', 'pos', 'complementary'];
+        $methods = $request->payment_method ? [$request->payment_method] : ['cash', 'momo', 'bank', 'pos', 'paystack', 'complementary'];
 
         $byPayment = collect($methods)->map(function ($method) use ($request, $isSuperAdmin, $canViewAll, $user) {
             $direct = $this->scopeSalesReportFilters(Sale::query(), $request, $isSuperAdmin, $canViewAll, $user)
