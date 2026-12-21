@@ -263,6 +263,30 @@
 
         @endcan
 
+        @canany(['view stores stock counts', 'view audit stock counts'])
+            {{-- Stock Count --}}
+            <a href="{{ route('reports.stock-counts') }}"
+               style="display:block;text-decoration:none"
+               class="bg-white border border-gray-200 rounded-xl p-6 hover:border-blue-300
+                      hover:shadow-sm transition-all">
+                <div style="display:flex;align-items:flex-start;gap:14px">
+                    <div style="width:44px;height:44px;border-radius:10px;background:#ecfeff;
+                        display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                        <svg class="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-800 mb-1">Stock Count report</p>
+                        <p class="text-sm text-gray-500">
+                            Counted quantities by period, location, department and officer
+                        </p>
+                    </div>
+                </div>
+            </a>
+        @endcanany
+
     </div>
 
 @endsection

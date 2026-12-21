@@ -42,6 +42,12 @@ class RolesAndPermissionsSeeder extends Seeder
             // Financial years
             'view financial years', 'manage financial years',
 
+            // Stock periods
+            'view stock periods', 'manage stock periods',
+
+            // Stock count reports (by department)
+            'view stores stock counts', 'view audit stock counts',
+
             // Banking
             'view deposits', 'create deposits', 'verify deposits',
 
@@ -94,6 +100,8 @@ class RolesAndPermissionsSeeder extends Seeder
             'dispatch transfers', 'receive transfers',
             'view returns', 'create returns', 'approve returns',
             'view financial years',
+            'view stock periods',
+            'view stores stock counts',
             'view deposits', 'create deposits',
             'view reports', 'export reports',
             'view dashboard',
@@ -136,6 +144,10 @@ class RolesAndPermissionsSeeder extends Seeder
 
             // Financial years
             'view financial years',
+            'view stock periods',
+
+            // Stock count reports
+            'view stores stock counts',
 
             // Customers
             'view customers', 'create customers', 'edit customers',
@@ -212,6 +224,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'view deposits', 'verify deposits',
             'view reports', 'export reports',
             'view audit logs',
+            'view audit stock counts',
             'view dashboard',
             'view consignments', 'view all branch consignments',
             'view cashier accounts',
@@ -223,6 +236,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'view sales', 'view all branch sales',
             'view deposits', 'verify deposits',
             'view financial years', 'manage financial years',
+            'view stock periods', 'manage stock periods',
             'view reports', 'export reports',
             'view dashboard', 'view suppliers',
             'view purchase orders', 'approve purchase orders',

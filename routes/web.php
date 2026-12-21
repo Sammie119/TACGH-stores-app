@@ -20,6 +20,9 @@ use App\Http\Controllers\StockTransferController;
 use App\Http\Controllers\ProductReturnController;
 use App\Http\Controllers\BankDepositController;
 use App\Http\Controllers\FinancialYearController;
+use App\Http\Controllers\StockPeriodController;
+use App\Http\Controllers\StockCountPortalController;
+use App\Http\Controllers\StockCountReportController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\AuditController;
 use App\Http\Controllers\CustomerController;
@@ -30,6 +33,14 @@ use App\Http\Controllers\CashierAccountController;
 use App\Http\Controllers\ConsignmentController;
 
 require __DIR__.'/auth.php';
+
+// Stock count portal (public, linked from the login page while a stock period is active)
+Route::get('stock-count',          [StockCountPortalController::class, 'show'])->name('stock-count');
+Route::get('stock-count/products', [StockCountPortalController::class, 'products'])->middleware('throttle:stock-count-read')->name('stock-count.products');
+Route::post('stock-count',         [StockCountPortalController::class, 'store'])->middleware('throttle:stock-count-write')->name('stock-count.store');
+Route::get('stock-count/entries',              [StockCountPortalController::class, 'entries'])->middleware('throttle:stock-count-read')->name('stock-count.entries');
+Route::get('stock-count/entries/{stockCount}', [StockCountPortalController::class, 'entry'])->middleware('throttle:stock-count-read')->name('stock-count.entry');
+Route::put('stock-count/{stockCount}',         [StockCountPortalController::class, 'update'])->middleware('throttle:stock-count-write')->name('stock-count.update');
 
 Route::middleware(['auth'])->group(function () {
 
@@ -116,6 +127,12 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('financial-years/{financialYear}/close',    [FinancialYearController::class, 'close'])->name('financial-years.close');
     Route::patch('financial-years/{id}/restore',             [FinancialYearController::class, 'restore'])->name('financial-years.restore');
 
+    // Stock periods
+    Route::resource('stock-periods', StockPeriodController::class);
+    Route::patch('stock-periods/{stockPeriod}/activate', [StockPeriodController::class, 'activate'])->name('stock-periods.activate');
+    Route::patch('stock-periods/{stockPeriod}/close',    [StockPeriodController::class, 'close'])->name('stock-periods.close');
+    Route::patch('stock-periods/{id}/restore',           [StockPeriodController::class, 'restore'])->name('stock-periods.restore');
+
     // Customers
     Route::resource('customers', CustomerController::class);
     Route::patch('customers/{id}/restore',        [CustomerController::class, 'restore'])->name('customers.restore');
@@ -136,6 +153,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('reports/export/consignments', [ReportController::class, 'exportConsignments'])->name('reports.export.consignments');
     Route::get('reports/purchases',           [ReportController::class, 'purchases'])->name('reports.purchases');
     Route::get('reports/export/purchases',    [ReportController::class, 'exportPurchases'])->name('reports.export.purchases');
+    Route::get('reports/stock-counts',          [StockCountReportController::class, 'index'])->name('reports.stock-counts');
+    Route::get('reports/stock-counts/officers', [StockCountReportController::class, 'officers'])->name('reports.stock-counts.officers');
+    Route::get('reports/stock-counts/print',    [StockCountReportController::class, 'print'])->name('reports.stock-counts.print');
+    Route::get('reports/stock-counts/excel',    [StockCountReportController::class, 'excel'])->name('reports.stock-counts.excel');
+    Route::get('reports/stock-counts/pdf',      [StockCountReportController::class, 'pdf'])->name('reports.stock-counts.pdf');
     Route::get('reports/trading-account',        [ReportController::class, 'tradingAccount'])->name('reports.trading-account');
     Route::get('reports/export/trading-account', [ReportController::class, 'exportTradingAccount'])->name('reports.export.trading-account');
     Route::get('reports/trial-balance',          [ReportController::class, 'trialBalance'])->name('reports.trial-balance');

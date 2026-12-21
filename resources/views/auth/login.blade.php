@@ -303,6 +303,24 @@
 
             </form>
 
+            {{-- Stock count link: only while a stock period is active --}}
+            @if(\App\Models\StockPeriod::getActive())
+                <a href="{{ route('stock-count') }}"
+                   style="display:flex;align-items:center;justify-content:center;gap:8px;
+                          width:100%;height:46px;margin-top:12px;background:#fff;
+                          color:#2563eb;border:1.5px solid #bfdbfe;border-radius:10px;
+                          font-size:15px;font-weight:600;text-decoration:none;
+                          transition:background .15s"
+                   onmouseover="this.style.background='#eff6ff'"
+                   onmouseout="this.style.background='#fff'">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                    </svg>
+                    Stock Count
+                </a>
+            @endif
+
             {{-- Demo credentials hint --}}
             @if(app()->environment('local'))
                 <div style="margin-top:24px;padding:14px 16px;background:#f8fafc;

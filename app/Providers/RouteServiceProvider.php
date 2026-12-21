@@ -28,6 +28,13 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
 
+        // Public stock count portal. Separate buckets so product searches never use up
+        // the save allowance; limits allow for several officers behind one office IP.
+        RateLimiter::for('stock-count-read', fn (Request $request) =>
+            Limit::perMinute(300)->by('stock-count-read|' . $request->ip()));
+        RateLimiter::for('stock-count-write', fn (Request $request) =>
+            Limit::perMinute(60)->by('stock-count-write|' . $request->ip()));
+
         $this->routes(function () {
             Route::middleware('api')
                 ->prefix('api')

@@ -258,13 +258,14 @@
     @endcan
 
     {{-- System Admin --}}
-    @canany(['super_admin','view branches', 'view users', 'view financial years', 'view reports'])
+    @canany(['super_admin','view branches', 'view users', 'view financial years', 'view stock periods', 'view reports'])
         @php
             $systemOpen = request()->routeIs('users.*')
                             || request()->routeIs('settings.*')
                             || request()->routeIs('online-shop.*')
                             || request()->routeIs('branches.*')
                             || request()->routeIs('financial-years.*')
+                            || request()->routeIs('stock-periods.*')
                             || request()->routeIs('reports.*')
                             || request()->routeIs('roles.*');
         @endphp
@@ -305,6 +306,14 @@
                     <a href="{{ route('financial-years.index') }}"
                        class="snav-sub {{ request()->routeIs('financial-years.*') ? 'active' : '' }}">
                         Financial years
+                    </a>
+                @endcan
+
+                {{-- Stock periods --}}
+                @can('view stock periods')
+                    <a href="{{ route('stock-periods.index') }}"
+                       class="snav-sub {{ request()->routeIs('stock-periods.*') ? 'active' : '' }}">
+                        Stock Period
                     </a>
                 @endcan
 
